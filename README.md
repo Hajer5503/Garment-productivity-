@@ -34,6 +34,34 @@ Time Factors: day, quarter, day_of_the_week
 
 Operational Metrics: idle_time, idle_men, overtime, no_of_style_change
 
+🗂️ Repository Structure
+
+garment-productivity-prediction/
+│
+├── 📁 data/
+│   ├── raw_data.csv                           # Original raw dataset
+│   └── final_productivity_clean_data.csv      # Cleaned and processed dataset
+│
+├── 📁 notebooks/
+│   ├── 01_data_cleaning.ipynb                 # Data preprocessing & feature engineering
+│   ├── 02_Exploratory_Data_Analysis_(EDA).ipynb  # Data visualization & insights
+│
+├── 📁 models/
+│   ├── xgboost          
+│   ├── catboost      
+│   └── adaboost      
+│
+├── 📁 docs/
+│   └── Productivity Prediction Business understanding.pdf  # Project context & goals
+│
+├── 📁 src/
+│   ├── data_preprocessing.py                  # Data cleaning functions
+│   ├── feature_engineering.py                 # Feature creation utilities
+│   └── model_training.py                      # Model training pipeline
+│
+├── requirements.txt                           # Project dependencies
+├── config.yaml                               # Configuration parameters
+└── README.md                                 # Project documentation
 
 🧪 Methodology
 The project follows a standard machine learning workflow:
@@ -57,8 +85,8 @@ After comprehensive training and hyperparameter tuning, the models performed as 
 
 Model	R² Score (Test Set)	RMSE (Test Set)	Overfitting Assessment
 CatBoost	0.71	0.08	Excellent Generalization
-	0.6	0.099	Good Generalization
-AdaBoost	0.47	0.106	Minimal Overfitting
+XGBoost	    0.5	    0.11	Good Generalization
+AdaBoost	0.47	0.12	Minimal Overfitting
 🏆 Conclusion
 The Cat Boost model was selected as the final model due to its superior performance and robustness. It explains over 71% of the variance in productivity scores with the lowest error.
 
